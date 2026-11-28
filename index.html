@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="한국 근대 명시 10편의 감정을 분석하고 다이어그램, 감정 이미지, 유사 감성 시 추천을 제공하는 웹앱">
+<meta name="description" content="한국 근대 명시 15편의 감정을 분석하고 다이어그램, 감정 이미지, 유사 감성 시 추천을 제공하는 웹앱">
 <title>명시 감정 지도</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,13 +12,13 @@
 <style>
 /* Layout: 좌측 시 목록(서가) + 우측 분석 지면. 청자빛 한지 위에 쪽빛 먹. 감정 8색은 검증된 범주형 팔레트 순서대로. */
 :root{
-  --bg:#ecf0ed; --surface:#f8faf8; --ink:#1b2326; --ink-2:#4c5854; --muted:#6f7b77;
-  --line:#d3dbd6; --accent:#2c4a78; --accent-soft:#dfe6f1; --seq:#256abf;
-  --e1:#2a78d6; --e2:#eb6834; --e3:#1baf7a; --e4:#eda100; --e5:#e87ba4; --e6:#008300; --e7:#6250d6; --e8:#e34948;
+  --bg:#f6f1fc; --surface:#ffffff; --ink:#2d2a45; --ink-2:#514d6b; --muted:#6a6585;
+  --line:#e8e0f4; --accent:#6b5bd2; --accent-soft:#ece7fb; --seq:#5f4fc9;
+  --e1:#5b8def; --e2:#f2894f; --e3:#2fb888; --e4:#eeb02a; --e5:#ee7db3; --e6:#7fb236; --e7:#8c7af0; --e8:#ee6a73;
   --f-display:"Song Myung","Gowun Batang",serif;
   --f-poem:"Gowun Batang","Batang","Noto Serif KR",serif;
   --f-ui:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
-  --r:10px;
+  --r:22px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#111614; --surface:#19201d; --ink:#e7ede9; --ink-2:#b9c4bf; --muted:#8f9b96;
@@ -156,6 +156,68 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
   .sheet{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){#tip{transition:none}}
+/* ===== 파스텔 카드형 오버라이드 ===== */
+body{background:var(--bg) linear-gradient(165deg,#f6f0fd 0%,#eaf5fb 55%,#fff1ea 100%);min-height:100vh}
+
+/* 헤더: 작은 글씨를 알약 배지로 */
+header.top{border-bottom:0;padding-bottom:6px}
+header.top h1 small{display:inline-block;background:#e9e2fb;color:#4b3fb0;padding:4px 12px;border-radius:999px;letter-spacing:.04em;font-size:12px;margin-bottom:10px}
+
+/* 카드: 흰 바탕, 큰 모서리, 부드러운 그림자, 위쪽 파스텔 띠 */
+.sheet{border:0;border-radius:24px;background:var(--surface);
+  box-shadow:inset 0 6px 0 var(--tint,#d4c9f7),0 8px 28px rgba(107,91,210,.10),0 1px 3px rgba(45,42,69,.06)}
+main>.sheet:nth-child(5n+1){--tint:#d4c9f7}
+main>.sheet:nth-child(5n+2){--tint:#bfe8d9}
+main>.sheet:nth-child(5n+3){--tint:#fbd5c0}
+main>.sheet:nth-child(5n+4){--tint:#c3dcf8}
+main>.sheet:nth-child(5n+5){--tint:#f8c9de}
+
+/* 왼쪽 메뉴도 카드로 (15편이라 길어서 자체 스크롤) */
+aside{background:var(--surface);border-radius:24px;padding:18px;box-shadow:0 8px 28px rgba(107,91,210,.10),0 1px 3px rgba(45,42,69,.06)}
+@media (min-width:821px){aside{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}}
+
+/* 시 목록 */
+.shelf button{border-radius:14px;padding:10px 12px}
+.shelf button:hover{background:#f3effc}
+.shelf button[aria-current="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.shelf .dot{width:12px;height:12px}
+
+/* 입력, 버튼 */
+form.mine input,form.mine textarea,.imgside textarea{border-radius:14px;border:1.5px solid var(--line);background:#fcfbff}
+.btn{border-radius:999px;padding:10px 18px;box-shadow:0 4px 12px rgba(107,91,210,.28)}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ctrl input[type=range]{height:6px}
+
+/* 칩, 막대 */
+.chip{background:#f3effc;border-color:transparent}
+.bars .track{height:12px;background:#efe9fa;border-radius:999px}
+.bars .fill{border-radius:999px}
+
+/* 핵심 구절 */
+blockquote.key{background:#f6f2ff;border-left:4px solid var(--accent);border-radius:0 16px 16px 0;padding:12px 18px}
+
+/* 탭: 알약형 */
+.tabs{border-bottom:0;gap:6px}
+.tabs button{border-bottom:0;margin-bottom:0;border-radius:999px;padding:8px 16px;background:#f3effc;color:var(--ink-2)}
+.tabs button[aria-selected="true"]{background:var(--accent-soft);color:#3f33a0;box-shadow:inset 0 0 0 1.5px var(--accent)}
+
+/* 이미지 프레임 */
+.frame{border-radius:20px;border:0;box-shadow:0 4px 16px rgba(107,91,210,.12)}
+
+/* 추천 카드: 3장을 서로 다른 파스텔로 */
+.rec{border:2px solid transparent;border-radius:20px;box-shadow:0 4px 14px rgba(107,91,210,.10);transition:transform .15s,border-color .15s}
+.rec:nth-child(1){background:#f1ecff}
+.rec:nth-child(2){background:#e6f6f0}
+.rec:nth-child(3){background:#fdeee6}
+.rec:hover{border-color:var(--accent);transform:translateY(-2px)}
+.rec .meter{background:rgba(255,255,255,.8);height:6px;border-radius:999px}
+.rec .meter b{border-radius:999px}
+
+/* 히트맵, 툴팁 */
+table.heat td{border-radius:8px}
+#tip{background:#2d2a45;border-radius:12px}
+
+@media (prefers-reduced-motion:reduce){.rec{transition:none}.rec:hover{transform:none}}
 </style>
 
 </head>
@@ -163,7 +225,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 <div class="wrap">
   <header class="top">
     <h1><small>감성컴퓨팅 실습 · 한국 명시 감정 분석</small>명시 감정 지도</h1>
-    <p>한국 근대시 10편의 정서를 감정 사전과 문학적 해석으로 함께 분석합니다. 시를 고르면 감정 분포, 행별 흐름, 시어–감정–주제 다이어그램, 비슷한 감성의 시 추천이 나타납니다.</p>
+    <p>한국 근대시 15편의 정서를 감정 사전과 문학적 해석으로 함께 분석합니다. 시를 고르면 감정 분포, 행별 흐름, 시어–감정–주제 다이어그램, 비슷한 감성의 시 추천이 나타납니다.</p>
   </header>
 
   <div class="app">
@@ -187,7 +249,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 뒷문 밖에는 갈잎의 노래
 엄마야 누나야 강변 살자</textarea>
         <button class="btn" type="submit">분석하기</button>
-        <p class="hint">직접 입력한 시는 감정 사전으로만 분석하고, 10편 중 가장 비슷한 시를 추천합니다.</p>
+        <p class="hint">직접 입력한 시는 감정 사전으로만 분석하고, 15편 중 가장 비슷한 시를 추천합니다.</p>
       </form>
     </aside>
 
@@ -777,7 +839,7 @@ function renderSummary(p,v,recs){
     const ws=p.lex.words.slice(0,5).map(w=>`‘${w.w}’`).join(', ');
     theme=tops.length?tops.map(i=>EMOS[i].name).join('과 ')+'의 정서':'뚜렷한 정서 없음';
     speaker='직접 입력한 시 (사전 기반 분석)';devices='—';
-    interp=tops.length?`감정 사전으로 분석하면 이 시는 ‘${EMOS[tops[0]].name}’(${pct(v[tops[0]])}%)`+(tops[1]!==undefined?`와 ‘${EMOS[tops[1]].name}’(${pct(v[tops[1]])}%)`:'')+`의 정서가 두드러집니다. 판단의 근거가 된 시어는 ${ws}입니다. 라이브러리 10편 가운데 감정 구성이 가장 비슷한 시는 「${recs[0].p.title}」(${recs[0].p.poet})이며 유사도는 ${pct(recs[0].s)}%입니다. 사전 기반 분석은 반어나 역설을 읽지 못하므로, 해석은 시어의 문맥과 함께 확인해야 합니다.`:'감정 사전과 일치하는 시어를 찾지 못했습니다. 다른 시를 입력하거나 사전에 시어를 추가해 보세요.';
+    interp=tops.length?`감정 사전으로 분석하면 이 시는 ‘${EMOS[tops[0]].name}’(${pct(v[tops[0]])}%)`+(tops[1]!==undefined?`와 ‘${EMOS[tops[1]].name}’(${pct(v[tops[1]])}%)`:'')+`의 정서가 두드러집니다. 판단의 근거가 된 시어는 ${ws}입니다. 라이브러리 15편 가운데 감정 구성이 가장 비슷한 시는 「${recs[0].p.title}」(${recs[0].p.poet})이며 유사도는 ${pct(recs[0].s)}%입니다. 사전 기반 분석은 반어나 역설을 읽지 못하므로, 해석은 시어의 문맥과 함께 확인해야 합니다.`:'감정 사전과 일치하는 시어를 찾지 못했습니다. 다른 시를 입력하거나 사전에 시어를 추가해 보세요.';
     const best=p.lex.lines.map(l=>[sum(l.c),l.t]).sort((a,b)=>b[0]-a[0])[0];key=best&&best[0]?best[1]:'';
   }
   $('facts').innerHTML=`<dt>주제</dt><dd>${esc(theme)}</dd><dt>화자</dt><dd>${esc(speaker)}</dd><dt>표현</dt><dd>${esc(devices)}</dd>`;
@@ -921,7 +983,7 @@ function renderMap(p,recs){
   const load=u=>topIdx(u.map(Math.abs)).filter(i=>Math.abs(u[i])>.15).slice(0,4).map(i=>`<span class="ld"><i style="background:${EMOS[i].c}"></i>${EMOS[i].name} ${u[i]>0?'+':'−'}${Math.abs(u[i]).toFixed(2)}</span>`).join('');
   $('mapGuide').innerHTML=`<dt>가로축</dt><dd><b>왼쪽 ← ${ax.neg}</b> · <b>${ax.pos} → 오른쪽</b><br><span class="sub">주성분 1, 시들 사이 감정 차이의 ${pct(ratio[0])}%를 설명</span><div class="lds">${load(comps[0])}</div></dd>`+
     `<dt>세로축</dt><dd><b>아래 ↓ ${ay.neg}</b> · <b>${ay.pos} ↑ 위</b><br><span class="sub">주성분 2, 추가로 ${pct(ratio[1])}%를 설명</span><div class="lds">${load(comps[1])}</div></dd>`+
-    `<dt>읽는 법</dt><dd>점이 가까울수록 감정 구성이 비슷합니다. 점선 교차점은 10편의 평균 감정이고, 축 끝에 적힌 정서가 강한 시일수록 그쪽으로 놓입니다. 숫자는 각 정서가 축에 기여하는 정도(적재값)입니다. 가중치를 바꾸거나 시를 직접 입력하면 축도 다시 계산됩니다.</dd>`;
+    `<dt>읽는 법</dt><dd>점이 가까울수록 감정 구성이 비슷합니다. 점선 교차점은 15편의 평균 감정이고, 축 끝에 적힌 정서가 강한 시일수록 그쪽으로 놓입니다. 숫자는 각 정서가 축에 기여하는 정도(적재값)입니다. 가중치를 바꾸거나 시를 직접 입력하면 축도 다시 계산됩니다.</dd>`;
   bindTips($('map'));
 }
 function renderHeat(p){
@@ -1126,5 +1188,9 @@ $('mine').addEventListener('submit',e=>{e.preventDefault();const text=$('mtext')
   window.scrollTo({top:0,behavior:'auto'})});
 render();
 </script>
+<footer class="src-note">
+수록 작품은 모두 시인 사망 연도가 1962년 이하인 작품입니다(저작권 보호기간 만료).
+본문 출처는 각 시의 출처 표기와 README의 작품 목록에 있습니다.
+</footer>
 </body>
 </html>
