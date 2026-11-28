@@ -12,13 +12,13 @@
 <style>
 /* Layout: 좌측 시 목록(서가) + 우측 분석 지면. 청자빛 한지 위에 쪽빛 먹. 감정 8색은 검증된 범주형 팔레트 순서대로. */
 :root{
-  --bg:#f6f1fc; --surface:#ffffff; --ink:#2d2a45; --ink-2:#514d6b; --muted:#6a6585;
-  --line:#e8e0f4; --accent:#6b5bd2; --accent-soft:#ece7fb; --seq:#5f4fc9;
-  --e1:#5b8def; --e2:#f2894f; --e3:#2fb888; --e4:#eeb02a; --e5:#ee7db3; --e6:#7fb236; --e7:#8c7af0; --e8:#ee6a73;
+  --bg:#ecf0ed; --surface:#f8faf8; --ink:#1b2326; --ink-2:#4c5854; --muted:#6f7b77;
+  --line:#d3dbd6; --accent:#2c4a78; --accent-soft:#dfe6f1; --seq:#256abf;
+  --e1:#2a78d6; --e2:#eb6834; --e3:#1baf7a; --e4:#eda100; --e5:#e87ba4; --e6:#008300; --e7:#6250d6; --e8:#e34948;
   --f-display:"Song Myung","Gowun Batang",serif;
   --f-poem:"Gowun Batang","Batang","Noto Serif KR",serif;
   --f-ui:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
-  --r:22px;
+  --r:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#111614; --surface:#19201d; --ink:#e7ede9; --ink-2:#b9c4bf; --muted:#8f9b96;
@@ -156,69 +156,6 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
   .sheet{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){#tip{transition:none}}
-/* ===== 파스텔 카드형 오버라이드 ===== */
-body{background:var(--bg) linear-gradient(165deg,#f6f0fd 0%,#eaf5fb 55%,#fff1ea 100%);min-height:100vh}
-
-/* 헤더: 작은 글씨를 알약 배지로 */
-header.top{border-bottom:0;padding-bottom:6px}
-header.top h1 small{display:inline-block;background:#e9e2fb;color:#4b3fb0;padding:4px 12px;border-radius:999px;letter-spacing:.04em;font-size:12px;margin-bottom:10px}
-
-/* 카드: 흰 바탕, 큰 모서리, 부드러운 그림자, 위쪽 파스텔 띠 */
-.sheet{border:0;border-radius:24px;background:var(--surface);
-  box-shadow:inset 0 6px 0 var(--tint,#d4c9f7),0 8px 28px rgba(107,91,210,.10),0 1px 3px rgba(45,42,69,.06)}
-main>.sheet:nth-child(5n+1){--tint:#d4c9f7}
-main>.sheet:nth-child(5n+2){--tint:#bfe8d9}
-main>.sheet:nth-child(5n+3){--tint:#fbd5c0}
-main>.sheet:nth-child(5n+4){--tint:#c3dcf8}
-main>.sheet:nth-child(5n+5){--tint:#f8c9de}
-
-/* 왼쪽 메뉴도 카드로 (15편이라 길어서 자체 스크롤) */
-aside{background:var(--surface);border-radius:24px;padding:18px;box-shadow:0 8px 28px rgba(107,91,210,.10),0 1px 3px rgba(45,42,69,.06)}
-@media (min-width:821px){aside{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}}
-
-/* 시 목록 */
-.shelf button{border-radius:14px;padding:10px 12px}
-.shelf button:hover{background:#f3effc}
-.shelf button[aria-current="true"]{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
-.shelf .dot{width:12px;height:12px}
-
-/* 입력, 버튼 */
-form.mine input,form.mine textarea,.imgside textarea{border-radius:14px;border:1.5px solid var(--line);background:#fcfbff}
-.btn{border-radius:999px;padding:10px 18px;box-shadow:0 4px 12px rgba(107,91,210,.28)}
-.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--accent)}
-.ctrl input[type=range]{height:6px}
-
-/* 칩, 막대 */
-.chip{background:#f3effc;border-color:transparent}
-.bars .track{height:12px;background:#efe9fa;border-radius:999px}
-.bars .fill{border-radius:999px}
-
-/* 핵심 구절 */
-blockquote.key{background:#f6f2ff;border-left:4px solid var(--accent);border-radius:0 16px 16px 0;padding:12px 18px}
-
-/* 탭: 알약형 */
-.tabs{border-bottom:0;gap:6px}
-.tabs button{border-bottom:0;margin-bottom:0;border-radius:999px;padding:8px 16px;background:#f3effc;color:var(--ink-2)}
-.tabs button[aria-selected="true"]{background:var(--accent-soft);color:#3f33a0;box-shadow:inset 0 0 0 1.5px var(--accent)}
-
-/* 이미지 프레임 */
-.frame{border-radius:20px;border:0;box-shadow:0 4px 16px rgba(107,91,210,.12)}
-
-/* 추천 카드: 3장을 서로 다른 파스텔로 */
-.rec{border:2px solid transparent;border-radius:20px;box-shadow:0 4px 14px rgba(107,91,210,.10);transition:transform .15s,border-color .15s}
-.rec:nth-child(1){background:#f1ecff}
-.rec:nth-child(2){background:#e6f6f0}
-.rec:nth-child(3){background:#fdeee6}
-.rec:hover{border-color:var(--accent);transform:translateY(-2px)}
-.rec .meter{background:rgba(255,255,255,.8);height:6px;border-radius:999px}
-.rec .meter b{border-radius:999px}
-
-/* 히트맵, 툴팁 */
-table.heat td{border-radius:8px}
-#tip{background:#2d2a45;border-radius:12px}
-
-@media (prefers-reduced-motion:reduce){.rec{transition:none}.rec:hover{transform:none}}
-body{background:red!important}
 </style>
 
 </head>
